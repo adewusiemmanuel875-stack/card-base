@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Airtime PIN Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        padding: 50px 20px;
+        color: #1f2937;
+    }
+
+    .container {
+        width: 900px;
+        max-width: 100%;
+        margin: auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Heading */
+
+    h1 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 35px;
+        color: #111827;
+    }
+
+    /* Labels */
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        margin-top: 18px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #4b5563;
+    }
+
+    /* Select */
+
+    select {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px;
+        border: 1px solid #d9dee8;
+        border-radius: 12px;
+        background: #fff;
+        color: #1f2937;
+        font-size: 16px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    select:hover {
+        border-color: #6366f1;
+    }
+
+    select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    /* Generate button */
+
+    button {
+        width: 100%;
+        height: 52px;
+        margin-top: 28px;
+        border: none;
+        border-radius: 12px;
+        background: #4f46e5;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #3730a3;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    /* PIN box */
+
+    .pin-box {
+        margin-top: 30px;
+        padding: 25px;
+        background: #f7f8ff;
+        border: 1px solid #e3e5ff;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .pin-box h2 {
+        display: inline;
+        font-size: 20px;
+        color: #374151;
+    }
+
+    #thePin {
+        display: inline-block;
+        margin-left: 8px;
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #4f46e5;
+    }
+
+    /* All Pins */
+
+    .all-pins {
+        margin-top: 40px;
+        margin-bottom: 18px;
+        font-size: 23px;
+        color: #111827;
+    }
+
+    /* Table */
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+    }
+
+    /* Table heading */
+
+    th {
+        padding: 17px 15px;
+        background: #111827;
+        color: white;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    /* Table body */
+
+    td {
+        padding: 16px 15px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 15px;
+    }
+
+    /* Remove last border */
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Hover */
+
+    tbody tr {
+        transition: 0.2s;
+    }
+
+    tbody tr:hover {
+        background: #f8f9ff;
+    }
+
+    /* Status */
+
+    td:nth-child(3) {
+        color: #15803d;
+        font-weight: bold;
+    }
+
+    /* Amount */
+
+    td:nth-child(5) {
+        font-weight: bold;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 700px) {
+
+        body {
+            padding: 25px 12px;
+        }
+
+        .container {
+            padding: 25px 18px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        .pin-box {
+            padding: 20px 10px;
+        }
+
+        table {
+            min-width: 650px;
+        }
+
+    }
+</style>
+
+<body>
+
+    <div class="container">
+
+        <h1>Generate Airtime PIN</h1>
+
+        <label>Select Provider</label>
+
+        <select id="network">
+            <option>Choose Provider</option>
+            <option>glo</option>
+            <option>mtn</option>
+            <option>airtel</option>
+            <option>9mobile</option>
+        </select>
+
+
+        <label>Select Amount</label>
+
+        <select id="amount">
+            <option>Choose Amount</option>
+            <option>100</option>
+            <option>200</option>
+            <option>500</option>
+            <option>1000</option>
+        </select>
+
+
+        <button onclick="generatePin()">Generate PIN</button>
+
+
+        <div class="pin-box">
+
+            <h2>PIN:</h2>
+
+            <span id="thePin"></span>
+
+        </div>
+
+
+        <h2 class="all-pins">All Pins</h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>S/N</th>
+                    <th>PIN</th>
+                    <th>Status</th>
+                    <th>Provider</th>
+                    <th>Amount</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="pinTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <script>
+
+        let network = document.getElementById("network");
+
+        let amount = document.getElementById("amount");
+
+        let thePin = document.getElementById("thePin");
+
+        let pinTable = document.getElementById("pinTable");
+
+
+        let serialNumber = 0;
+
+
+        function generatePin() {
+
+            let selectedNetwork = network.value;
+
+            let selectedAmount = amount.value;
+
+
+            if (
+                selectedNetwork === "Choose Provider" ||
+                selectedAmount === "Choose Amount"
+            ) {
+
+                alert("Please choose a provider and amount");
+
+            }
+
+            else {
+
+                let generatedPin =
+                    Math.floor(Math.random() * 90000000000000) + 10000000000000;
+
+
+                thePin.innerHTML = generatedPin;
+
+
+                serialNumber++;
+
+
+                pinTable.innerHTML += `
+
+                    <tr>
+
+                        <td>${serialNumber}</td>
+
+                        <td>${generatedPin}</td>
+
+                        <td>Unused</td>
+
+                        <td>${selectedNetwork}</td>
+
+                        <td>₦${selectedAmount}</td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
