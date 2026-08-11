@@ -35,16 +35,12 @@
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
     }
 
-    /* Heading */
-
     h1 {
         text-align: center;
         font-size: 32px;
         margin-bottom: 35px;
         color: #111827;
     }
-
-    /* Labels */
 
     label {
         display: block;
@@ -54,8 +50,6 @@
         font-weight: bold;
         color: #4b5563;
     }
-
-    /* Select */
 
     select {
         width: 100%;
@@ -79,8 +73,6 @@
         border-color: #4f46e5;
         box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
     }
-
-    /* Generate button */
 
     button {
         width: 100%;
@@ -106,8 +98,6 @@
         transform: translateY(0);
     }
 
-    /* PIN box */
-
     .pin-box {
         margin-top: 30px;
         padding: 25px;
@@ -132,16 +122,12 @@
         color: #4f46e5;
     }
 
-    /* All Pins */
-
     .all-pins {
         margin-top: 40px;
         margin-bottom: 18px;
         font-size: 23px;
         color: #111827;
     }
-
-    /* Table */
 
     table {
         width: 100%;
@@ -152,8 +138,6 @@
         border-radius: 12px;
     }
 
-    /* Table heading */
-
     th {
         padding: 17px 15px;
         background: #111827;
@@ -162,44 +146,30 @@
         font-size: 14px;
     }
 
-    /* Table body */
-
     td {
         padding: 16px 15px;
         border-bottom: 1px solid #e5e7eb;
         font-size: 15px;
     }
 
-    /* Remove last border */
-
     tr:last-child td {
         border-bottom: none;
     }
 
-    /* Hover */
-
     tbody tr {
         transition: 0.2s;
     }
-
     tbody tr:hover {
         background: #f8f9ff;
     }
-
-    /* Status */
 
     td:nth-child(3) {
         color: #15803d;
         font-weight: bold;
     }
-
-    /* Amount */
-
     td:nth-child(5) {
         font-weight: bold;
     }
-
-    /* Mobile */
 
     @media (max-width: 700px) {
 
@@ -219,22 +189,17 @@
         .pin-box {
             padding: 20px 10px;
         }
-
         table {
             min-width: 650px;
         }
 
     }
 </style>
-
 <body>
 
     <div class="container">
-
         <h1>Generate Airtime PIN</h1>
-
         <label>Select Provider</label>
-
         <select id="network">
             <option>Choose Provider</option>
             <option>glo</option>
@@ -242,10 +207,7 @@
             <option>airtel</option>
             <option>9mobile</option>
         </select>
-
-
         <label>Select Amount</label>
-
         <select id="amount">
             <option>Choose Amount</option>
             <option>100</option>
@@ -253,27 +215,15 @@
             <option>500</option>
             <option>1000</option>
         </select>
-
-
         <button onclick="generatePin()">Generate PIN</button>
-
-
         <div class="pin-box">
-
             <h2>PIN:</h2>
 
             <span id="thePin"></span>
-
         </div>
-
-
         <h2 class="all-pins">All Pins</h2>
-
-
         <table>
-
             <thead>
-
                 <tr>
                     <th>S/N</th>
                     <th>PIN</th>
@@ -281,40 +231,24 @@
                     <th>Provider</th>
                     <th>Amount</th>
                 </tr>
-
             </thead>
-
-
             <tbody id="pinTable">
-
             </tbody>
 
         </table>
 
     </div>
-
-
     <script>
 
         let network = document.getElementById("network");
-
         let amount = document.getElementById("amount");
-
         let thePin = document.getElementById("thePin");
-
         let pinTable = document.getElementById("pinTable");
-
-
         let serialNumber = 0;
-
-
         function generatePin() {
 
             let selectedNetwork = network.value;
-
             let selectedAmount = amount.value;
-
-
             if (
                 selectedNetwork === "Choose Provider" ||
                 selectedAmount === "Choose Amount"
@@ -326,20 +260,13 @@
 
             else {
 
-                let generatedPin =
-                    Math.floor(Math.random() * 90000000000000) + 10000000000000;
-
-
+                let generatedPin = Math.floor(Math.random() * 90000000000000) + 10000000000000;
                 thePin.innerHTML = generatedPin;
 
-
                 serialNumber++;
-
-
                 pinTable.innerHTML += `
 
                     <tr>
-
                         <td>${serialNumber}</td>
 
                         <td>${generatedPin}</td>
@@ -354,9 +281,7 @@
 
                 `;
 
-            }
-
-        }
+            } }
 
     </script>
 
